@@ -1,0 +1,27 @@
+ALGORITHM analyse_phrase
+VAR
+  ch : CHAR;          // caractère courant
+  longueur : INTEGER := 0;   // nb de caractères
+  nbMots : INTEGER := 1;     // nb de mots
+  nbVoyelles : INTEGER := 0; // nb de voyelles
+BEGIN
+  Read(ch); // lire le premier caractère
+
+  WHILE (ch <> '.') DO
+    longueur := longueur + 1;
+
+    IF (ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u') THEN
+      nbVoyelles := nbVoyelles + 1;
+    END_IF
+
+    IF (ch = ' ') THEN
+      nbMots := nbMots + 1;
+    END_IF
+
+    Read(ch); // caractère suivant
+  END_WHILE
+
+  Write(longueur);
+  Write(nbMots);
+  Write(nbVoyelles);
+END
